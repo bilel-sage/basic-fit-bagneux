@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Basic-Fit - Gagnez votre cadeau</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           RESET & VARIABLES
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --orange: #FF6A00;
+            --orange-dark: #E85C00;
+            --orange-glow: rgba(255, 106, 0, 0.25);
+            --purple: #5D00D4;
+            --purple-dark: #4A00A8;
+            --white: #FFFFFF;
+            --beige: #F3EEE8;
+            --dark: #111111;
+            --gray: #6B6B6B;
+            --gray-light: #F7F5F2;
+            --radius: 12px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+            --transition: 0.3s ease;
+        }
+
+        /* ========================================
+           BASE
+           ======================================== */
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--beige);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========================================
+           HEADER
+           ======================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 14px 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-logo {
+            height: 44px;
+            width: auto;
+            display: block;
+        }
+
+        /* ========================================
+           LAYOUT
+           ======================================== */
+        .container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 84px 16px 28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========================================
+           SCREEN CARDS
+           ======================================== */
+        .screen {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px 24px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            animation: screenIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--orange);
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1 {
+            font-size: clamp(1.6rem, 5vw, 2rem);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .h1-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            margin-right: 6px;
+            vertical-align: middle;
+            color: var(--orange);
+        }
+
+        p {
+            color: var(--gray);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            font-weight: 400;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        p strong {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .small-text {
+            font-size: clamp(0.82rem, 2vw, 0.9rem);
+            font-weight: 400;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .small-text .inline-icon {
+            width: 16px;
+            height: 16px;
+            vertical-align: -2px;
+            margin-right: 4px;
+            color: var(--orange);
+        }
+
+        /* ========================================
+           STARS ROW
+           ======================================== */
+        .stars-row {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 24px;
+        }
+
+        .stars-row svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* ========================================
+           BUTTONS
+           ======================================== */
+        .btn {
+            background: var(--purple);
+            color: var(--white);
+            border: none;
+            padding: 16px 40px;
+            min-height: 52px;
+            border-radius: var(--radius);
+            font-size: clamp(0.9rem, 2.5vw, 0.95rem);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 14px rgba(93, 0, 212, 0.25);
+            touch-action: manipulation;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            width: 100%;
+            max-width: 320px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.12);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+        }
+
+        .btn:hover {
+            background: var(--purple-dark);
+            box-shadow: 0 6px 20px rgba(93, 0, 212, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 0 2px 8px rgba(93, 0, 212, 0.2);
+        }
+
+        .btn .btn-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* ========================================
+           UTILITY
+           ======================================== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========================================
+           STEPS SECTION
+           ======================================== */
+        .steps {
+            background: var(--gray-light);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 28px 0;
+            text-align: left;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: clamp(0.88rem, 2.3vw, 0.95rem);
+        }
+
+        .step-item + .step-item {
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .step-number {
+            background: var(--orange);
+            color: var(--white);
+            min-width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        /* ========================================
+           LOADING SPINNER
+           ======================================== */
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--gray-light);
+            border-top: 4px solid var(--orange);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+            margin: 28px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ========================================
+           WHEEL SCREEN
+           ======================================== */
+        .wheel-screen-content {
+            padding-top: 4px;
+        }
+
+        .wheel-screen-content > p {
+            margin-bottom: 0;
+        }
+
+        .wheel-container {
+            position: relative;
+            margin: 44px auto 28px;
+            width: 100%;
+            max-width: 270px;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .triangle-pointer {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            filter: drop-shadow(0 2px 6px rgba(93, 0, 212, 0.3));
+            width: 28px;
+            height: auto;
+        }
+
+        #wheelSvg {
+            width: 100%;
+            height: 100%;
+            transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            will-change: transform;
+            filter: drop-shadow(0 6px 20px rgba(0,0,0,0.15));
+        }
+
+        .spin-btn {
+            font-size: clamp(0.95rem, 2.5vw, 1rem);
+            padding: 18px 56px;
+            font-weight: 800;
+            margin-top: 4px;
+            background: var(--orange);
+            box-shadow: 0 4px 16px var(--orange-glow);
+            letter-spacing: 1.2px;
+        }
+
+        .spin-btn:hover {
+            background: var(--orange-dark);
+            box-shadow: 0 6px 24px rgba(255, 106, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .spin-btn:active {
+            background: var(--orange-dark);
+            transform: translateY(0) scale(0.98);
+        }
+
+        .spin-btn.is-spinning {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* ========================================
+           PRIZE RESULT
+           ======================================== */
+        .screen-prize-inner {
+            animation: prizeScreenIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes prizeScreenIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .prize-icon-container {
+            width: 100px;
+            height: 100px;
+            margin: 24px auto 28px;
+            background: linear-gradient(135deg, #FFF5EB 0%, #FFE8D6 100%);
+            border: 2px solid rgba(255, 106, 0, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--orange);
+            animation: prizePop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+        }
+
+        .prize-icon-container svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        @keyframes prizePop {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .prize-message-anim {
+            animation: fadeSlideUp 0.5s ease 0.4s both;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .highlight {
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 2px solid var(--orange);
+            font-weight: 500;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            animation: fadeSlideUp 0.5s ease 0.6s both;
+        }
+
+        .highlight .highlight-icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            color: var(--orange);
+        }
+
+        /* ========================================
+           CONFETTI
+           ======================================== */
+        .confetti-piece {
+            position: fixed;
+            top: -12px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+            80% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(100vh) rotate(var(--rotation)); }
+        }
+
+        /* ========================================
+           LOSE SCREEN
+           ======================================== */
+        .prize-icon-container.is-lose {
+            background: var(--gray-light);
+            border-color: transparent;
+            color: var(--gray);
+        }
+
+        /* ========================================
+           FOOTER INFO BUBBLE
+           ======================================== */
+        .footer-wrap {
+            padding: 0 16px 20px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .info-bubble {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(93, 0, 212, 0.04);
+            border: 1px solid rgba(93, 0, 212, 0.1);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .info-bubble-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            color: var(--purple);
+            margin-top: 1px;
+        }
+
+        .info-bubble-content p {
+            font-size: 0.75rem;
+            color: var(--gray);
+            line-height: 1.55;
+            margin-bottom: 0;
+            font-weight: 400;
+            text-align: left;
+        }
+
+        .info-bubble-content .footer-signature {
+            font-size: 0.7rem;
+            margin-top: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .info-bubble-content .footer-highlight {
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 400px) {
+            .header-logo { height: 38px; }
+            .container { padding: 72px 12px 18px; }
+            .screen { padding: 32px 18px; }
+            .wheel-container { max-width: 250px; margin: 36px auto 24px; }
+            .triangle-pointer { top: -13px; width: 26px; }
+        }
+
+        @media (min-height: 700px) {
+            .wheel-container { max-width: 290px; }
+        }
+
+        @media (max-height: 650px) {
+            .container { padding: 72px 15px 10px; }
+            .wheel-container { max-width: 230px; margin: 32px auto 16px; }
+            .screen { padding: 24px 18px; }
+            .triangle-pointer { top: -12px; width: 24px; }
+        }
+
+        @supports (padding-top: env(safe-area-inset-top)) {
+            .header {
+                padding-top: calc(14px + env(safe-area-inset-top));
+            }
+            .container {
+                padding-top: calc(84px + env(safe-area-inset-top));
+                padding-bottom: calc(28px + env(safe-area-inset-bottom));
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 500px) {
+            .container { padding: 68px 15px 10px; }
+            .wheel-container { max-width: 210px; margin: 28px auto 12px; }
+            .screen { padding: 24px 18px; max-width: 600px; }
+            .triangle-pointer { top: -12px; width: 24px; }
+            .steps { display: flex; gap: 15px; padding: 12px; }
+            .step-item { flex-direction: column; text-align: center; padding: 5px; }
+            .step-item + .step-item { border-top: none; border-left: 1px solid rgba(0,0,0,0.05); }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         HEADER
+         ======================================== -->
+    <div class="header">
+        <img src="basic-fit-logo.png" alt="Basic-Fit" class="header-logo">
+    </div>
+
+    <!-- ========================================
+         SCREEN: WELCOME
+         ======================================== -->
+    <div class="container">
+        <div id="screen-welcome" class="screen">
+            <h1>Bienvenue</h1>
+            <p><strong>Laissez-nous un avis Google</strong> et tentez de gagner un cadeau exclusif en tournant notre roue de la chance.</p>
+            <div class="stars-row">
+                <svg viewBox="0 0 24 24" fill="#D4A017" stroke="#D4A017" stroke-width="1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="#D4A017" stroke="#D4A017" stroke-width="1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="#D4A017" stroke="#D4A017" stroke-width="1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="#D4A017" stroke="#D4A017" stroke-width="1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="#D4A017" stroke="#D4A017" stroke-width="1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+            </div>
+
+            <div class="steps">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <span>Cliquez sur le bouton ci-dessous</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <span>Laissez votre avis sur Google</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <span>Revenez ici pour tourner la roue</span>
+                </div>
+            </div>
+
+            <button class="btn" onclick="goToReview()">
+                C'est parti
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <!-- ========================================
+             SCREEN: REVIEW
+             ======================================== -->
+        <div id="screen-review" class="screen hidden">
+            <h1>
+                <svg class="h1-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                Votre avis compte
+            </h1>
+            <p>Cliquez sur le bouton pour laisser votre avis sur Google Maps.</p>
+            <p class="small-text" style="margin-bottom: 28px;">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <strong>Important :</strong> Apr&egrave;s avoir laiss&eacute; votre avis, revenez sur cet onglet pour continuer.
+            </p>
+
+            <a href="https://search.google.com/local/writereview?placeid=ChIJ3Q2IuClx5kcRQ7sC3JltqTs"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn"
+               onclick="startReviewTracking()">
+                Laisser mon avis
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+        </div>
+
+        <!-- ========================================
+             SCREEN: VERIFICATION
+             ======================================== -->
+        <div id="screen-verification" class="screen hidden">
+            <h1>
+                <svg class="h1-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                V&eacute;rification...
+            </h1>
+            <div class="loading-spinner"></div>
+            <p style="margin-top: 24px; font-weight: 600; color: var(--dark);">Nous v&eacute;rifions votre avis Google</p>
+            <p class="small-text">Merci de patienter quelques instants</p>
+        </div>
+
+        <!-- ========================================
+             SCREEN: WHEEL
+             ======================================== -->
+        <div id="screen-wheel" class="screen hidden">
+            <div class="wheel-screen-content">
+                <h1>
+                    <svg class="h1-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+                    Tournez la roue
+                </h1>
+                <p><strong>Tentez votre chance</strong> pour gagner un cadeau exclusif.</p>
+
+                <div class="wheel-container">
+                    <!-- Pointer triangle - sits on the wheel edge -->
+                    <svg class="triangle-pointer" width="28" height="24" viewBox="0 0 56 48" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M28 48 L0 0 L56 0 Z" fill="var(--purple)"/>
+                    </svg>
+
+                    <!-- Wheel SVG -->
+                    <svg id="wheelSvg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Part 1: Sac (0deg - top) -->
+                        <path d="M 150 150 L 150 2 A 148 148 0 0 1 298 150 Z"
+                              fill="#FF6A00"
+                              stroke="white"
+                              stroke-width="2"/>
+
+                        <!-- Part 2: Gourde (90deg - right) -->
+                        <path d="M 150 150 L 298 150 A 148 148 0 0 1 150 298 Z"
+                              fill="#5D00D4"
+                              stroke="white"
+                              stroke-width="2"/>
+
+                        <!-- Part 3: Serviette (180deg - bottom) -->
+                        <path d="M 150 150 L 150 298 A 148 148 0 0 1 2 150 Z"
+                              fill="#E85C00"
+                              stroke="white"
+                              stroke-width="2"/>
+
+                        <!-- Part 4: Rien (270deg - left) -->
+                        <path d="M 150 150 L 2 150 A 148 148 0 0 1 150 2 Z"
+                              fill="#4A00A8"
+                              stroke="white"
+                              stroke-width="2"/>
+
+                        <!-- Outer ring -->
+                        <circle cx="150" cy="150" r="148" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="3"/>
+
+                        <!-- Sac icon (duffle/gym bag) - 45deg -->
+                        <g transform="translate(150, 150)">
+                            <g transform="rotate(-45)">
+                                <g transform="translate(0, -85)">
+                                    <g transform="translate(-15, -18) scale(1.3)" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                        <!-- Gym/duffle bag body -->
+                                        <rect x="2" y="8" width="20" height="11" rx="3" ry="3"/>
+                                        <!-- Top zip/opening -->
+                                        <path d="M7 8V6a5 5 0 0 1 10 0v2"/>
+                                        <!-- Side pocket lines -->
+                                        <line x1="2" y1="13" x2="7" y2="13"/>
+                                        <line x1="17" y1="13" x2="22" y2="13"/>
+                                        <!-- Handle straps -->
+                                        <path d="M9 8V5"/>
+                                        <path d="M15 8V5"/>
+                                    </g>
+                                    <text x="0" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="white" font-family="Inter, sans-serif">SAC</text>
+                                </g>
+                            </g>
+                        </g>
+
+                        <!-- Gourde icon - 135deg -->
+                        <g transform="translate(150, 150)">
+                            <g transform="rotate(45)">
+                                <g transform="translate(0, -85)">
+                                    <g transform="translate(-12, -22) scale(1.2)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
+                                    </g>
+                                    <text x="0" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="white" font-family="Inter, sans-serif">GOURDE</text>
+                                </g>
+                            </g>
+                        </g>
+
+                        <!-- Serviette icon - 225deg -->
+                        <g transform="translate(150, 150)">
+                            <g transform="rotate(135)">
+                                <g transform="translate(0, -85)">
+                                    <g transform="translate(-12, -22) scale(1.2)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="8" width="18" height="4" rx="1"/>
+                                        <rect x="5" y="12" width="14" height="8" rx="1"/>
+                                        <line x1="12" y1="8" x2="12" y2="20"/>
+                                    </g>
+                                    <text x="0" y="22" font-size="12" font-weight="700" text-anchor="middle" fill="white" font-family="Inter, sans-serif">SERVIETTE</text>
+                                </g>
+                            </g>
+                        </g>
+
+                        <!-- Rien icon - 315deg -->
+                        <g transform="translate(150, 150)">
+                            <g transform="rotate(-135)">
+                                <g transform="translate(0, -85)">
+                                    <g transform="translate(-12, -22) scale(1.2)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="15" y1="9" x2="9" y2="15"/>
+                                        <line x1="9" y1="9" x2="15" y2="15"/>
+                                    </g>
+                                    <text x="0" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="white" font-family="Inter, sans-serif">RIEN</text>
+                                </g>
+                            </g>
+                        </g>
+
+                        <!-- Center circle -->
+                        <circle cx="150" cy="150" r="24" fill="white" stroke="rgba(0,0,0,0.06)" stroke-width="2"/>
+                        <circle cx="150" cy="150" r="9" fill="var(--orange)"/>
+                    </svg>
+                </div>
+
+                <button class="btn spin-btn" id="spin-btn" onclick="spinWheel()">
+                    Lancer la roue
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SCREEN: PRIZE RESULT
+             ======================================== -->
+        <div id="screen-prize" class="screen hidden">
+            <div class="screen-prize-inner">
+                <h1 id="prize-title">
+                    <svg class="h1-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span id="prize-title-text">F&eacute;licitations</span>
+                </h1>
+                <div class="prize-icon-container" id="prize-icon">
+                    <!-- SVG icon inserted by JS -->
+                </div>
+                <p id="prize-message" class="prize-message-anim" style="font-weight: 600;"></p>
+                <div class="highlight" style="margin-top: 24px;" id="instruction-text">
+                    <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    <span><strong>Pr&eacute;sentez votre smartphone</strong> &agrave; l'agent d'accueil pour r&eacute;cup&eacute;rer votre cadeau.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <div class="footer-wrap">
+        <div class="info-bubble">
+            <svg class="info-bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="info-bubble-content">
+                <p>Un doute, une difficult&eacute; ou une question&nbsp;? Sonnez ou rapprochez-vous de l'agent d'accueil, nous sommes l&agrave; pour vous accompagner.</p>
+                <p class="footer-signature">&mdash; L'&eacute;quipe Basic-Fit <span class="footer-highlight">Bagneux</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const prizes = [
+            { name: 'Sac de sport', icon: 'bag', angle: 0, message: 'Vous avez gagn\u00e9 un magnifique sac de sport\u00a0!', weight: 20 },
+            { name: 'Gourde', icon: 'droplet', angle: 90, message: 'Vous avez gagn\u00e9 une gourde premium\u00a0!', weight: 40 },
+            { name: 'Serviette', icon: 'towel', angle: 180, message: 'Vous avez gagn\u00e9 une serviette de qualit\u00e9\u00a0!', weight: 30 },
+            { name: 'Rien', icon: 'x', angle: 270, message: 'Pas de chance cette fois... Mais continuez \u00e0 vous entra\u00eener\u00a0!', weight: 10 }
+        ];
+
+        const prizeIcons = {
+            bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="11" rx="3" ry="3"/><path d="M7 8V6a5 5 0 0 1 10 0v2"/><line x1="2" y1="13" x2="7" y2="13"/><line x1="17" y1="13" x2="22" y2="13"/><path d="M9 8V5"/><path d="M15 8V5"/></svg>',
+            droplet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>',
+            towel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><rect x="5" y="12" width="14" height="8" rx="1"/><line x1="12" y1="8" x2="12" y2="20"/></svg>',
+            x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+        };
+
+        let isSpinning = false;
+        let reviewWindowOpened = false;
+        let verificationStarted = false;
+
+        function checkParticipation() {
+            const hasParticipated = localStorage.getItem('gym_roulette_participated');
+            if (hasParticipated === 'true') {
+                showAlreadyParticipated();
+                return false;
+            }
+            return true;
+        }
+
+        function showAlreadyParticipated() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+            const welcomeScreen = document.getElementById('screen-welcome');
+            welcomeScreen.classList.remove('hidden');
+            welcomeScreen.innerHTML = `
+                <h1>
+                    <svg class="h1-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    D\u00e9j\u00e0 particip\u00e9
+                </h1>
+                <p style="font-weight: 600; color: var(--dark);">Vous avez d\u00e9j\u00e0 particip\u00e9 \u00e0 cette op\u00e9ration.</p>
+                <p><strong>Merci pour votre visite et \u00e0 bient\u00f4t\u00a0!</strong></p>
+            `;
+        }
+
+        function markAsParticipated() {
+            localStorage.setItem('gym_roulette_participated', 'true');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            checkParticipation();
+        });
+
+        function goToReview() {
+            if (!checkParticipation()) return;
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-review').classList.remove('hidden');
+        }
+
+        function startReviewTracking() {
+            reviewWindowOpened = true;
+
+            const handleVisibilityChange = () => {
+                if (!document.hidden && reviewWindowOpened && !verificationStarted) {
+                    verificationStarted = true;
+                    document.getElementById('screen-review').classList.add('hidden');
+                    document.getElementById('screen-verification').classList.remove('hidden');
+
+                    setTimeout(() => {
+                        goToWheel();
+                        document.removeEventListener('visibilitychange', handleVisibilityChange);
+                    }, 3000);
+                }
+            };
+
+            setTimeout(() => {
+                document.addEventListener('visibilitychange', handleVisibilityChange);
+            }, 1000);
+
+            setTimeout(() => {
+                if (!verificationStarted) {
+                    verificationStarted = true;
+                    document.getElementById('screen-review').classList.add('hidden');
+                    document.getElementById('screen-verification').classList.remove('hidden');
+
+                    setTimeout(() => {
+                        goToWheel();
+                        document.removeEventListener('visibilitychange', handleVisibilityChange);
+                    }, 3000);
+                }
+            }, 60000);
+        }
+
+        function goToWheel() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+            document.getElementById('screen-wheel').classList.remove('hidden');
+        }
+
+        function getRandomPrize() {
+            // TOUJOURS retourner le sac de sport (45deg)
+            return prizes[0]; // Sac de sport a 100%
+        }
+
+        function createConfetti() {
+            const colors = ['#FF6A00', '#E85C00', '#5D00D4', '#FFD700', '#FF8C42'];
+            const shapes = ['square', 'circle'];
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    const size = Math.random() * 8 + 5;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                    const rotation = Math.floor(Math.random() * 720) + 360;
+                    const duration = Math.random() * 1.5 + 2;
+                    const drift = (Math.random() - 0.5) * 200;
+
+                    piece.style.cssText = `
+                        left: ${Math.random() * 100}%;
+                        width: ${size}px;
+                        height: ${size}px;
+                        background: ${color};
+                        border-radius: ${shape === 'circle' ? '50%' : '2px'};
+                        --rotation: ${rotation}deg;
+                        animation-duration: ${duration}s;
+                        animation-delay: ${Math.random() * 0.3}s;
+                        transform: translateX(${drift}px);
+                    `;
+                    document.body.appendChild(piece);
+                    setTimeout(() => piece.remove(), (duration + 0.5) * 1000);
+                }, i * 25);
+            }
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+
+            const spinBtn = document.getElementById('spin-btn');
+            const wheelSvg = document.getElementById('wheelSvg');
+
+            spinBtn.classList.add('is-spinning');
+            spinBtn.disabled = true;
+
+            isSpinning = true;
+            markAsParticipated();
+
+            const prize = getRandomPrize(); // Toujours le sac
+
+            // Le sac est positionne a 45deg (entre 0deg et 90deg)
+            // Pour le centrer sous la fleche qui pointe a 0deg, on doit tourner de -45deg
+            // Mais pour un effet visuel optimal, on ajoute 22.5deg pour le centrer parfaitement
+            const spins = 10;
+            const targetAngle = 22.5; // Decalage pour centrer le sac sous la fleche
+            const finalRotation = (spins * 360) + targetAngle;
+
+            wheelSvg.style.transform = `rotate(${finalRotation}deg)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                showPrize(prize);
+            }, 5500);
+        }
+
+        function showPrize(prize) {
+            document.getElementById('screen-wheel').classList.add('hidden');
+            document.getElementById('screen-prize').classList.remove('hidden');
+
+            const iconContainer = document.getElementById('prize-icon');
+            iconContainer.innerHTML = prizeIcons[prize.icon] || prizeIcons['bag'];
+            document.getElementById('prize-message').innerHTML = `<strong>${prize.message}</strong>`;
+
+            if (prize.name !== 'Rien') {
+                document.getElementById('prize-title-text').textContent = 'F\u00e9licitations';
+                document.getElementById('instruction-text').style.display = 'flex';
+                iconContainer.classList.remove('is-lose');
+                createConfetti();
+            } else {
+                document.getElementById('prize-title-text').textContent = 'Merci d\'avoir particip\u00e9';
+                document.getElementById('instruction-text').style.display = 'none';
+                iconContainer.classList.add('is-lose');
+            }
+        }
+    </script>
+</body>
+</html>
